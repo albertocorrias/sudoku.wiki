@@ -17,5 +17,13 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 
 * Develop on machine where the environment variable DEBUG is defined and set to True (e.g., put it in .bashrc)
 * Develop and test locally via `python manage.py runserver` and navigate with the browser to `http://127.0.0.1:8000/`
+* Once OK, commit and push to the github repository
+* On the Digital Ocean droplet, login via ssh (or using the fancy online console), navigate to the correct directory `cd sudoku`,  and then `git pull` to pull the changes
+* If the changes involve CSS, Javascript or other static resources. First activate the virtual environment from the sudoku_site/sudolu_env directory
+```
+source sudoku_env/bin/activate
+```
+Then, from within the environment run `./manage.py collectstatic` which will prompt a 'are you sure?' question.
+
 
 
