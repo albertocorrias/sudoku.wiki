@@ -13,3 +13,9 @@ sudo apt-get install python-certbot-nginx
 sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 ```
 
+## Development workflow
+
+* Develop on machine where the environment variable DEBUG is defined and set to True (e.g., put it in .bashrc)
+* Develop and test locally via `python manage.py runserver` and navigate with the browser to `http://127.0.0.1:8000/`
+
+
