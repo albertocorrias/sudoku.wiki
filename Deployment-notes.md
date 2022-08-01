@@ -7,3 +7,9 @@ Some important differences
 
 * The virtual environment where django and the dependencies are installed is within the sudoku_site directory (upon creation, the virtualenv facility  kindly and smartly automatically placed a .gitignore file to ignore the whole thing for git purposes).
 
+* [This guide](https://levelup.gitconnected.com/how-to-deploy-a-django-web-app-on-digitalocean-ubuntu-20-04-server-a3c082d5294d) was also used, particularly the SSL certificates obtained vis cert-bot
+```
+sudo apt-get install python-certbot-nginx
+sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
+```
+
