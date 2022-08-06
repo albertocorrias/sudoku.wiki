@@ -29,6 +29,19 @@ Then, from within the environment run `./manage.py collectstatic` which will pro
 sudo systemctl daemon-reload
 sudo systemctl restart gunicorn
 ```
+## Note on database connection
 
+This project uses PostgreSQL. The connection parameters were set following [the official Django documentation](https://docs.djangoproject.com/en/4.1/ref/databases/#postgresql-notes). A few notes while debugging
 
+* It works only with Django 4.1 (I had to upgrade within the virtual environment with `pip install django --upgrade`). As mentioned [here](https://stackoverflow.com/questions/71389479/cant-connect-to-postgres-from-django-using-a-connection-service-file-on-window), it doesn't quite work the same with Django 4.0.X
+
+* The .pg_service.conf file is placed in the ~/ directory (both in development machine and on the droplet server) and looks like this
+```
+[sudoku_service]  <-- NOTE: this must match the name in the settings.py
+host=localhost
+user=USER SET AS DB USER
+dbname= NAME OF DATABASE
+port=5432
+```
+* One of the key issues (which is not very clear in the Django docs) is that the passfile (.pgpass) MUST be placed in the BASE_DIR directory in the settings.py file (this is normally the main directory of the project). See [here](https://stackoverflow.com/questions/71337173/django-4-connection-to-postgresql-using-passfile-fe-sendauth-no-password-supp) for more details. The `chmod 0600 .pgpass` command must also be run
 
