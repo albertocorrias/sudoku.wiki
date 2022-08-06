@@ -29,6 +29,6 @@ Then, from within the environment run `./manage.py collectstatic` which will pro
 sudo systemctl daemon-reload
 sudo systemctl restart gunicorn
 ```
-PROBLEMS WITH SSL NOW NEEDS FIXING
+
 
 
