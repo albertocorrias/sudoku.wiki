@@ -3,7 +3,7 @@ Steps to deploy on a Digital Ocean Droplet
 The key online tutorial that was followed is [at this link](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-20-04).
 
 Some important differences
-* Databases. Here, the `settings.py` file examines the "DEBUG" environmental variable. If True, then the DATABASES setting suggested in the tutorial is used. If not (as in the production server), then the solution proposed in Django official documentation is used (see [here](https://docs.djangoproject.com/en/4.0/ref/databases/#postgresql-notes))
+* Databases. Here, in the `settings.py`, the solution proposed in Django official documentation for PostgreSQL is used (see [here](https://docs.djangoproject.com/en/4.0/ref/databases/#postgresql-notes))
 
 * The virtual environment where django and the dependencies are installed is within the sudoku_site directory (upon creation, the virtualenv facility  kindly and smartly automatically placed a .gitignore file to ignore the whole thing for git purposes).
 
