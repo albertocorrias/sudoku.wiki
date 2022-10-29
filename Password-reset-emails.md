@@ -1,0 +1,31 @@
+This page keeps track on the progresses for use handling
+
+* First step was to add ```path("accounts/", include("django.contrib.auth.urls"))``` to the urls.py file at the **site** level, not the app one. Then enable the ```'django.contrib.auth.middleware.AuthenticationMiddleware'``` under stetings.py.
+* The templates are under templates/registration. They have been customized.
+
+# Sending reset emails
+
+The best resource is [this YouTube video](https://www.youtube.com/watch?v=NdE-Lg2A-zw) which specifies the steps
+
+1. Create a gmail account
+2. Enable 2-factor authentication
+3. Generate an app password
+
+The video links to a gist that specifies the settings.py
+```
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = 'YOUR EMAIL ADDRESS'
+EMAIL_HOST_PASSWORD = 'your_app_password_here'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL = 'SOME MESSAGE <noreply@YOURDOMAIN.COM>'
+```
+[This other video](https://www.youtube.com/watch?v=-tyBEsHSv7w) has a better solution for how to indicate EMAIL_HOST_USER and EMAIL_HOST_PASSWORD
+
+```
+EMAIL_HOST_USER = os.environ.get('EMAIL_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_APP_PASSWROD')
+```
+which is much better because it allows to put the settings.py under git (and public) and then set user and password as environment variables on the development machine as well as the production server
+
