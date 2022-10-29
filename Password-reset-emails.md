@@ -29,3 +29,9 @@ EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_APP_PASSWROD')
 ```
 which is much better because it allows to put the settings.py under git (and public) and then set user and password as environment variables on the development machine as well as the production server
 
+# Limiting password reset to registered active users
+
+Still trying to figure this out...
+
+I found out that the default Django [PasswordResetForm](https://github.com/django/django/blob/main/django/contrib/auth/forms.py) does not check (any longer), and provide a useful ```get_user``` method that sorts out who should and who should not receive emails.
+
