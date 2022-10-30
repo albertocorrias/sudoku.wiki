@@ -31,7 +31,7 @@ which is much better because it allows to put the settings.py under git (and pub
 
 # Limiting password reset to registered active users
 
-I found out that the default Django [PasswordResetForm](https://github.com/django/django/blob/main/django/contrib/auth/forms.py) does not check (any longer), and provide a useful ```get_user``` method that sorts out who should and who should not receive emails. The [Django docs](https://docs.djangoproject.com/en/4.1/topics/auth/default/#django.contrib.auth.views.PasswordResetView) claim that it is actually unsafe to tell the user whether or not the email is in the database. The **default implementation** will NOT send any email if the user email is not in the database. It appears that the lack of error message for a password reset of a non-existing email is intended an, probably the best-practice.
+I found out that the default Django [PasswordResetForm](https://github.com/django/django/blob/main/django/contrib/auth/forms.py) does not check (any longer), and provide a useful ```get_user``` method that sorts out who should and who should not receive emails. The [Django docs](https://docs.djangoproject.com/en/4.1/topics/auth/default/#django.contrib.auth.views.PasswordResetView) claim that it is actually unsafe to tell the user whether or not the email is in the database. The **default implementation** will NOT send any email if the user email is not in the database. It appears that the lack of error message for a password reset of a non-existing email is intended and, probably, it is the best-practice.
 
 I decided to follow the safest default implementation and NOT warn the user if the email is not in the database.   
 
