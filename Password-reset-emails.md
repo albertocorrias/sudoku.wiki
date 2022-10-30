@@ -7,8 +7,8 @@ This page keeps track on the progresses for use handling
 
 The best resource is [this YouTube video](https://www.youtube.com/watch?v=NdE-Lg2A-zw) which specifies the steps
 
-1. Create a gmail account
-2. Enable 2-factor authentication
+1. Created a gmail account
+2. Enables 2-factor authentication
 3. Generate an app password
 
 The video links to a gist that specifies the settings.py
