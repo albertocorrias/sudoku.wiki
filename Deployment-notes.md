@@ -33,7 +33,7 @@ sudo systemctl restart gunicorn
 
 This project uses PostgreSQL. The connection parameters were set following [the official Django documentation](https://docs.djangoproject.com/en/4.1/ref/databases/#postgresql-notes). A few notes while debugging
 
-* It works only with Django 4.1 (I had to upgrade within the virtual environment with `pip install django --upgrade`). As mentioned [here](https://stackoverflow.com/questions/71389479/cant-connect-to-postgres-from-django-using-a-connection-service-file-on-window), it doesn't quite work the same with Django 4.0.X
+* What follows works only with Django 4.1 (I had to upgrade within the virtual environment with `pip install django --upgrade`). As mentioned [here](https://stackoverflow.com/questions/71389479/cant-connect-to-postgres-from-django-using-a-connection-service-file-on-window), it doesn't quite work the same with Django 4.0.X
 
 * The .pg_service.conf file is placed in the ~/ directory (both in development machine and on the production server) and looks like this
 ```
