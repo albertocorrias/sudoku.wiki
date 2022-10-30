@@ -19,6 +19,7 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 * Develop and test locally via `python manage.py runserver` and navigate with the browser to `http://127.0.0.1:8000/`
 * Once OK, commit and push to the github repository
 * On the Digital Ocean droplet, login via ssh (or using the fancy online console), navigate to the correct directory `cd sudoku`,  and then `git pull` to pull the changes
+* If the changes involve the database: ```python ./manage.py migrate```
 * If the changes involve CSS, Javascript or other static resources. First activate the virtual environment from the sudoku_site/sudoku_env directory
 ```
 source sudoku_env/bin/activate
