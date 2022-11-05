@@ -54,6 +54,11 @@ Dump with
 
 The dump file is located at /var/lib/postgresql
 
+### Some quick SQL commands that might be useful
+These are some elementary commands:
 
+ * Connect to a database ```\c DB_NAME```
+ * List all users: ```\du```
+ * List all tables in the DB ```\dt```
 
 
