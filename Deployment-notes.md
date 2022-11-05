@@ -67,8 +67,8 @@ Steps tried:
 
  * Following [this page](https://help.ubuntu.com/community/EnvironmentVariables#Setting_values_to_environment_variables), edited the /etc/environment on the server to define the variables. That did not work, using double quotes for the variables. My shell does see the variables (note that I had to remove a '#' from the secret key because it was truncating the string there), but the app doesn't.
 
-Next: try dealing with the "sudo caveat" also mentioned at [this page](https://help.ubuntu.com/community/EnvironmentVariables#Setting_values_to_environment_variables), in case the app is run as "sudo".
+ * I tried dealing with the "sudo caveat" also mentioned at [this page](https://help.ubuntu.com/community/EnvironmentVariables#Setting_values_to_environment_variables), in case the app is run as "sudo". Adding the line ```Defaults env_keep += "EMAIL_USER EMAIL_APP_PASSWORD DJANGO_SECRET_KEY DEBUG"``` to /etc/sudoers did not work
 
-Next next: explore [python-dotenv](https://stackoverflow.com/questions/62925571/how-do-i-use-env-in-django)
+Next: explore [python-dotenv](https://stackoverflow.com/questions/62925571/how-do-i-use-env-in-django)
 
  
