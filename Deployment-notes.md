@@ -17,7 +17,7 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 
 ## Development workflow
 
-* Develop on machine where all dependencies are installed the same way as in the server guide linked above (i.e., including using a virtual environment). One may also have to install [Python-dotenv](https://pypi.org/project/python-dotenv/) (see above and issue #10), if necessary. The ".env" file (see issue #10), the .pgpass and pg_service.conf files (see wiki on PostgreSQL) also need to be there.
+* Develop on machine where all dependencies are installed the same way as in the server guide linked above (i.e., including using a virtual environment). One may also have to install [Python-dotenv](https://pypi.org/project/python-dotenv/) (see above and issue #10), if necessary. The ".env" file (see issue #10), the .pgpass and pg_service.conf files (see [wiki page on PostgreSQL](https://github.com/albertocorrias/sudoku/wiki/PostgreSQL-notes) ) also need to be there.
 * Develop and test locally via `python manage.py runserver` and navigate with the browser to `http://127.0.0.1:8000/`
 * Once OK, commit and push to the github repository
 * On the Digital Ocean droplet, login via ssh (or using the fancy online console), navigate to the correct directory `cd sudoku`,  and then `git pull` to pull the changes
@@ -49,7 +49,7 @@ port=5432
 * One of the key issues (which is not very clear in the Django docs) is that the passfile (.pgpass) MUST be placed in the BASE_DIR directory in the settings.py file (this is normally the main directory of the project). See [here](https://stackoverflow.com/questions/71337173/django-4-connection-to-postgresql-using-passfile-fe-sendauth-no-password-supp) for more details. The `chmod 0600 .pgpass` command must also be run. The .pgpass file is NOT under version control. A copy is in the production server and should be copied in all development machines (it is ignored by git using .gitignore)
 
 * If any of the steps above is not correct (e.g., wrong file locations, wrong permissions, etc), the server simply throws a "Server Error (5000)" message and you would find an SSL handshake error in the nginx error log.
-```
+
 
 
 
