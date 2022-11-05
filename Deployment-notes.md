@@ -48,3 +48,27 @@ port=5432
 
 * If any of the steps above is not correct (e.g., wrong file locations, wrong permissions, etc), the server simply throws a "Server Error (5000)" message and you would find an SSL handshake error in the nginx error log.
 
+## Note on environmental variables
+
+It turns out that, on the production server, the environmental variables were not read correctly. The settings.py file has lines like
+```
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", get_random_secret_key())
+```
+and
+```
+EMAIL_HOST_USER = os.environ.get('EMAIL_USER')
+```
+
+The SECRET_KEY is used by the Django sessions (among other things), which affects login, and also starting a timed session. In theory, not finding the environmental variable would trigger the ```get_random_secret_key``` method. However, according to [this post](https://stackoverflow.com/questions/24036831/django-login-session-not-sticking), generating the key within the settings file does not work. The naive approach of putting the environmental variables in the ```~/.bashrc``` file does not work as those are only relevant to that shell and the app may be run by something else. This also explains why everything works in development, where those variables are set in ```~/.bashrc```. 
+
+The issue was confirmed to be about environmental variables because I tried (for a short while) to hardcode one in the settings.py file and everything worked. Hardcoding everything in the settings.py file is not ideal for security reasons though, especially the secret key and email passwords. It also creates a mess with the git version control (if I want a different copy on the server). 
+
+Steps tried:
+
+ * Following [this page](https://help.ubuntu.com/community/EnvironmentVariables#Setting_values_to_environment_variables), edited the /etc/environment on the server to define the variables. That did not work, using double quotes for the variables. My shell does see the variables (note that I had to remove a '#' from the secret key because it was truncating the string there), but the app doesn't.
+
+Next: try dealing with the "sudo caveat" also mentioned at [this page](https://help.ubuntu.com/community/EnvironmentVariables#Setting_values_to_environment_variables), in case the app is run as "sudo".
+
+Next next: explore [python-dotenv](https://stackoverflow.com/questions/62925571/how-do-i-use-env-in-django)
+
+ 
