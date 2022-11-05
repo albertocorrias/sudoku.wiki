@@ -17,7 +17,7 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 
 ## Development workflow
 
-* Develop on machine where all dependencies are installed the same way as in the server guide linked above (i.e., including using a virtual environment). One may also have to install [Python-dotenv](https://pypi.org/project/python-dotenv/) (see above and issue #10), if necessary. The ".env" file (see issue #10), the .pgpass and pg_service.conf files (see [wiki page on PostgreSQL](https://github.com/albertocorrias/sudoku/wiki/PostgreSQL-notes) ) also need to be there.
+* Develop on machine where all dependencies are installed the same way as in the server guide linked above (i.e., including using a virtual environment). One may also have to install [Python-dotenv](https://pypi.org/project/python-dotenv/) (see above and issue #10), if necessary. The ".env" file (see issue #10), the .pgpass and pg_service.conf files (see below on this page) also need to be there.
 * Develop and test locally via `python manage.py runserver` and navigate with the browser to `http://127.0.0.1:8000/`
 * Once OK, commit and push to the github repository
 * On the Digital Ocean droplet, login via ssh (or using the fancy online console), navigate to the correct directory `cd sudoku`,  and then `git pull` to pull the changes
