@@ -69,6 +69,11 @@ Steps tried:
 
  * I tried dealing with the "sudo caveat" also mentioned at [this page](https://help.ubuntu.com/community/EnvironmentVariables#Setting_values_to_environment_variables), in case the app is run as "sudo". Adding the line ```Defaults env_keep += "EMAIL_USER EMAIL_APP_PASSWORD DJANGO_SECRET_KEY DEBUG"``` to /etc/sudoers did not work
 
-Next: explore [python-dotenv](https://stackoverflow.com/questions/62925571/how-do-i-use-env-in-django)
+ * Tried [python-dotenv](https://stackoverflow.com/questions/62925571/how-do-i-use-env-in-django). Steps:
+    * Activate virtual environment  ```source path_to /bin/activate```
+    * install with ```pip install python-dotenv```
+    * Created a ```.env``` file with the variables. 
+    * Modified the settings.py file as per
+    * Added ```.env``` to .gitignore as this must not go public.
 
  
