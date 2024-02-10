@@ -27,7 +27,9 @@ DEFAULT_FROM_EMAIL = 'SOME MESSAGE <noreply@YOURDOMAIN.COM>'
 EMAIL_HOST_USER = os.environ.get('EMAIL_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_APP_PASSWORD')
 ```
-which is much better because it allows to put the settings.py under git (and public) and then set user and password as environment variables on the development machine as well as the production server
+which is much better because it allows to put the settings.py under git (and public) and then set user and password as environment variables on the development machine as well as the production server.
+
+**Important note on the environment variables**. Use single quotes in /etc/environment file to avoid issue with strange characters.
 
 # Limiting password reset to registered active users
 
