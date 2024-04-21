@@ -17,11 +17,11 @@ sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
 
 ## Development workflow
 
-* Develop on machine where all dependencies are installed the same way as in the server guide linked above (i.e., including using a virtual environment). One may also have to install [Python-dotenv](https://pypi.org/project/python-dotenv/) (see above and issue #10), if necessary. The ".env" file (see issue #10), the .pgpass and pg_service.conf files (see below on this page) also need to be there.
+* Develop on machine where all dependencies are installed the same way as in the server guide linked above (i.e., including using a virtual environment). On the development machine only, you must add ```export DEBUG=True``` at the bottom of the file ```sudoku_env/bin/activate``` (and maybe restart the environment). One may also have to install [Python-dotenv](https://pypi.org/project/python-dotenv/) (see above and issue #10), if necessary. The ".env" file (see issue #10), the .pgpass and pg_service.conf files (see below on this page) also need to be there.
 * Develop and test locally via `python manage.py runserver` and navigate with the browser to `http://127.0.0.1:8000/`
 * Once OK, commit and push to the github repository
 * On the Digital Ocean droplet, login via ssh (or using the fancy online console), navigate to the correct directory `cd sudoku`,  and then `git pull` to pull the changes
-* If the changes involve the database: ```python ./manage.py migrate```
+* If the changes involve the database: ```python ./manage.py migrate``` (on a new development machine this is needed)
 * If the changes involve CSS, Javascript or other static resources. First activate the virtual environment from the sudoku_site/sudoku_env directory
 ```
 source sudoku_env/bin/activate
