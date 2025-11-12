@@ -51,8 +51,8 @@ port=5432
 * If any of the steps above is not correct (e.g., wrong file locations, wrong permissions, etc), the server simply throws a "Server Error (5000)" message and you would find an SSL handshake error in the nginx error log.
 
 
-## Environemt variables
-As of bc25b9f070cf9a4f616508f929688dd31cbe2c01 , we use the django-environ package (```pip install django-environ```). This requires a .env file to be placed in the same directory as the settings.py file. It must contain (no spaces!!!) 
+## Environment variables
+As of bc25b9f070cf9a4f616508f929688dd31cbe2c01 and 99e0e2a7e9588aedf10a089411153a28638dd212, we use the django-environ package (```pip install django-environ```). This requires a .env file to be placed in the same directory as the settings.py file. It must contain (no spaces!!!) 
 ```
 DEBUG=False
 DJANGO_SECRET_KEY=*********
