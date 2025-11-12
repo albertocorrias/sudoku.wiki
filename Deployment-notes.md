@@ -52,7 +52,7 @@ port=5432
 
 
 ## Environment variables
-As of bc25b9f070cf9a4f616508f929688dd31cbe2c01 and 99e0e2a7e9588aedf10a089411153a28638dd212, we use the django-environ package (```pip install django-environ```). This requires a .env file to be placed in the same directory as the settings.py file. It must contain (no spaces!!!) 
+We use the django-environ package (```pip install django-environ```). This requires a .env file to be placed in the same directory as the settings.py file. It must contain (no spaces!!!) 
 ```
 DEBUG=False
 DJANGO_SECRET_KEY=*********
